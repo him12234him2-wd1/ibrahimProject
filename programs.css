@@ -1,0 +1,20 @@
+/* أزرار الفصول الدراسية */
+.semester-btn {
+  display: block;
+  background-color: #000099;
+  color: white;
+  text-align: center;
+  padding: 15px 10px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  border: 3px solid #FF3;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.semester-btn:hover {
+  background-color: #000066;
+  transform: scale(1.05); /* حركة بسيطة عند المرور بالماوس */
+}

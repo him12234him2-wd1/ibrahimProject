@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MWD Semesters - Semester 3</title>
+<link href="styles.css" rel="stylesheet" type="text/css">
+<link href="styledropdownmenu.css" rel="stylesheet" type="text/css">
+<link href="programs.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+<div class="wrapper">
+
+  <div class="datetime">
+    <div class="date" id="current-date"></div>
+    <div class="login"><a href="login.html">Login</a></div>
+    <div class="search">
+      <input type="text" id="searchitem" placeholder="Search for a course (e.g. MWD212)">
+      <button onclick="searchCourse()">Search</button>
+    </div>
+  </div>
+
+  <div class="header">
+    <div class="logo1"><img src="images/appliedcollege.jpg" width="350" height="150" alt="Applied College"></div>
+    <div class="banner"><img src="images/banner1.jpeg" width="630" height="150" alt="Banner"></div>
+    <div class="logo2"><img src="images/jazan.jpg" width="350" height="150" alt="Jazan University"></div>
+  </div>
+
+  <div class="navbar">
+    <div class="menuitem1">About</div>
+    <div class="dropdown">
+      <button class="dropbtn">Programs ▼</button>
+      <div class="dropdown-content">
+        <a href="MWD_semester3.html">Multimedia Web Technologies</a>
+        <a href="#dev">Cyber Security</a>
+      </div>
+    </div>
+    <div class="menuitem2"><a href="faculty.html">Faculty</a></div>
+    <div class="menuitem4">Events</div>
+    <div class="menuitem5">Contact Us</div>
+  </div>
+
+  <div class="maincontent">
+
+    <div class="content1">
+      <a href="#" class="semester-btn">Semester 1</a>
+      <a href="MWD_semester2.html" class="semester-btn">Semester 2</a>
+      <a href="MWD_semester3.html" class="semester-btn">Semester 3</a>
+      <a href="MWD_semester4.html" class="semester-btn">Semester 4</a>
+    </div>
+
+    <div class="content2">
+      <h2 class="courses-title">Courses</h2>
+      
+      <div class="courses-grid">
+        
+        <div class="course-card">
+          <h4>MWD210 - Scripting Programming</h4>
+          <h3>Description of the Course</h3>
+          <p>This course introduces students to scripting programming. Students will learn programming concepts, variables, control structures, functions, and creating dynamic web pages.</p>
+        </div>
+
+        <div class="course-card">
+          <h4>MWD211 - UX Design</h4>
+          <h3>Description of the Course</h3>
+          <p>This course introduces students to UX design principles, user research, wireframing, prototyping, and usability testing to design effective user interfaces.</p>
+        </div>
+
+        <div class="course-card">
+          <h4>MWD212 - Web Authoring</h4>
+          <h3>Description of the Course</h3>
+          <p>This course introduces students to web authoring concepts and practical skills using HTML, CSS, and Adobe Dreamweaver to build and manage websites.</p>
+        </div>
+
+        <div class="course-card">
+          <h4>MWD213 - Multiplatform Animations</h4>
+          <h3>Description of the Course</h3>
+          <p>This course introduces students to multiplatform animations, animation principles, and creating interactive animations for web and mobile platforms.</p>
+        </div>
+
+        <div class="course-card">
+          <h4>MWD214 - Network Technologies</h4>
+          <h3>Description of the Course</h3>
+          <p>This course introduces students to network technologies, protocols, topologies, and basic network configuration and security concepts.</p>
+        </div>
+
+        <div class="course-card">
+          <h4>MWD215 - Professional Ethics</h4>
+          <h3>Description of the Course</h3>
+          <p>This course introduces students to professional ethics, intellectual property, privacy, and ethical responsibilities in information technology.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    &copy; <span id="current-year"></span> Designed by Ibrahim Abdullah Al-thuqbi, Applied College, Jazan University
+  </div>
+
+</div>
+
+<script>
+  var today = new Date();
+  var options = { year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById("current-date").innerHTML = today.toLocaleDateString('en-US', options);
+  document.getElementById("current-year").innerHTML = today.getFullYear();
+
+  function searchCourse() {
+    var input = document.getElementById("searchitem").value.toLowerCase();
+    var courses = [
+      "mwd210", "scripting programming", 
+      "mwd211", "ux design", 
+      "mwd212", "web authoring", 
+      "mwd213", "multiplatform animations", 
+      "mwd214", "network technologies", 
+      "mwd215", "professional ethics"
+    ];
+
+    if (input === "") {
+      alert("Please enter a search term.");
+      return;
+    }
+
+    var found = courses.some(function(course) {
+      return course.includes(input);
+    });
+
+    if (found) {
+      alert("Success! Course found: " + input.toUpperCase());
+    } else {
+      alert("Not found! Please try another keyword.");
+    }
+  }
+</script>
+
+</body>
+</html>

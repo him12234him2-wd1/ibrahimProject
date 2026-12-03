@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Login Form</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  /* 🌟 هنا تم تغيير الخلفية لتكون متناسقة مع الكارت */
+  body {
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  /* تصميم الكارت الأبيض */
+  .card {
+    background-color: #ffffff;
+    width: 350px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); /* تم زيادة الظل قليلاً ليبرز الكارت */
+    overflow: hidden;
+  }
+
+  /* الشريط البنفسجي العلوي */
+  .card-header {
+    background: linear-gradient(to right, #4b41d6, #a436a2);
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .card-header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* جسم الكارت (الحقول والأزرار) */
+  .card-body {
+    padding: 25px 30px 30px 30px;
+  }
+
+  /* حقول الإدخال الدائرية */
+  .input-group {
+    margin-bottom: 15px;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 12px 20px;
+    border: 1px solid #d1d1d1;
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  .input-group input::placeholder {
+    color: #a0a0a0;
+  }
+
+  .input-group input:focus {
+    border-color: #a436a2;
+    box-shadow: 0 0 5px rgba(164, 54, 162, 0.3);
+  }
+
+  /* رابط نسيت كلمة المرور */
+  .forgot-password {
+    display: block;
+    text-align: left;
+    font-size: 12px;
+    color: #3b3b98;
+    text-decoration: none;
+    margin-bottom: 20px;
+    margin-left: 5px;
+  }
+
+  .forgot-password:hover {
+    text-decoration: underline;
+  }
+
+  /* زر تسجيل الدخول */
+  .btn-login {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #4b41d6, #a436a2);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn-login:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+  }
+
+  /* النص السفلي (ليس لديك حساب؟) */
+  .signup-text {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #555;
+  }
+
+  .signup-text a {
+    color: #3b3b98;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .signup-text a:hover {
+    text-decoration: underline;
+  }
+
+  /* إخفاء نموذج التسجيل في البداية */
+  #signup-section {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- الشريط العلوي -->
+    <div class="card-header" id="card-title">
+      <h2>Login Form</h2>
+    </div>
+
+    <!-- جسم الكارت -->
+    <div class="card-body">
+      
+      <!-- 1. نموذج تسجيل الدخول -->
+      <div id="login-section">
+        <form action="MWD_semester3.html">
+          <div class="input-group">
+            <input type="email" placeholder="Email Address" required>
+          </div>
+          <div class="input-group">
+            <input type="password" placeholder="Password" required>
+          </div>
+          
+          <a href="#" class="forgot-password">Forgot password?</a>
+          
+          <button type="submit" class="btn-login">Login</button>
+          
+          <div class="signup-text">
+            Not a member? <a href="#" onclick="showSignup()">Signup now?</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- 2. نموذج تسجيل حساب جديد (مخفي) -->
+      <div id="signup-section">
+        <form action="#">
+          <div class="input-group">
+            <input type="text" placeholder="Full Name" required>
+          </div>
+          <div class="input-group">
+            <input type="email" placeholder="Email Address" required>
+          </div>
+          <div class="input-group">
+            <input type="password" placeholder="Password" required>
+          </div>
+          
+          <button type="submit" class="btn-login" style="margin-top: 10px;">Sign Up</button>
+          
+          <div class="signup-text">
+            Already a member? <a href="#" onclick="showLogin()">Login now?</a>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- كود التبديل بين الدخول والتسجيل -->
+  <script>
+    function showSignup() {
+      document.getElementById("login-section").style.display = "none";
+      document.getElementById("signup-section").style.display = "block";
+      document.getElementById("card-title").innerHTML = "<h2>Sign Up Form</h2>";
+    }
+
+    function showLogin() {
+      document.getElementById("signup-section").style.display = "none";
+      document.getElementById("login-section").style.display = "block";
+      document.getElementById("card-title").innerHTML = "<h2>Login Form</h2>";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+/* Task 4: Circular Images */
+.circleimage {
+  width: 200px;
+  height: 200px;
+  display: block;
+  border-radius: 50%; /* Makes the image round */
+  object-fit: cover;  /* Prevents the image from stretching */
+  margin: 0 auto 15px auto; /* Centers the image horizontally */
+}
+
+/* Styling for the Faculty Box */
+.faculty01 {
+  margin: 30px;
+  float: left;
+  width: 250px; /* Adjusted from 200px to fit the text */
+  text-align: center;
+  color: white; /* Ensures text is readable on magenta background */
+}
+
+/* Adjusting paragraphs inside faculty box */
+.faculty01 p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+/* Task 3: To hide scrollbars from web page using CSS while maintaining scrolling functionality */
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* For Firefox and IE/Edge */
+body {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
